@@ -2,7 +2,7 @@ import RainbowEffects from "@/shared/components/background/rainbow-effects";
 
 export function ContactHero() {
     return (
-        <div className="min-h-36 sm:min-h-60 pt-10 md:pt-40 flex bg-linear-to-b from-primary/10 to-background flex-col overflow-clip relative items-start justify-center">
+        <div id="contact-hero" className="min-h-36 sm:min-h-60 pt-10 md:pt-40 flex bg-linear-to-b from-primary/10 to-background flex-col overflow-clip relative items-start justify-center">
             <RainbowEffects />
             <div className="w-full p-4 sm:px-5 space-y-5 flex flex-col max-w-5xl mx-auto">
                 <div className="flex flex-col items-center justify-center">
