@@ -10,7 +10,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Commands
 
-- `npm run dev` / `build` / `start` / `lint` — no test runner is configured.
+- `npm run dev` / `start` / `lint` — no test runner is configured.
+- `npm run build` is the **full Cloudflare build** (alias of `cf:build`): sitemap → `opennextjs-cloudflare build` → `_headers`. Cloudflare Workers Builds runs `pnpm run build`, so `build` has to emit the worker or the deploy step fails with "Could not find compiled Open Next config".
+- `npm run build:next` is the plain Next build (`generate-brands` + `next build`). Use it for a quick typecheck/compile; it does **not** produce a deployable worker.
+- OpenNext runs the package manager's `build` script to perform the Next build, so `open-next.config.ts` sets `buildCommand: "pnpm run build:next"`. Remove that override and `build` re-enters itself forever.
 
 ## Stack
 
