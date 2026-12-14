@@ -1,7 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   // Cloudflare Worker built by OpenNext (https://opennext.js.org/cloudflare).
-  // Build: `npm run cf:build`. Deploy: `npm run deploy`.
+  // Build: `npm run build` (alias of `cf:build`). Deploy: `npm run deploy`.
+  // Workers Builds runs `pnpm run build` then `npx wrangler deploy`, so `build`
+  // must emit `.open-next/` or the deploy step cannot find the compiled config.
   "name": "pphat-me",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-08-01",
