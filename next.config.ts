@@ -80,6 +80,12 @@ const nextConfig: NextConfig = {
                 hostname: 'peerpush.com',
                 pathname: '/p/**',
             },
+            {
+                // WebsiteLaunches listing badge rendered in the footer.
+                protocol: 'https',
+                hostname: 'websitelaunches.com',
+                pathname: '/badge/**',
+            },
         ],
     },
 };

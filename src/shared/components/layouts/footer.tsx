@@ -72,8 +72,8 @@ export default function Footer() {
             </div>
 
             <div className="max-w-5xl mx-auto max-sm:px-5 py-12">
-                {/* Listing badge — PeerPush looks for this link back on pphat.me */}
-                <div className="flex justify-center pb-10 mb-12 border-b border-foreground/5 md:px-5">
+                {/* Listing badges — PeerPush and WebsiteLaunches look for these links back on pphat.me */}
+                <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 pb-10 mb-12 border-b border-foreground/5 md:px-5">
                     <Link
                         href="https://peerpush.com/p/leat-sophat-portfolio"
                         target="_blank"
@@ -88,6 +88,22 @@ export default function Footer() {
                             height={65}
                             unoptimized
                             className="h-auto w-[200px] sm:w-[230px]"
+                        />
+                    </Link>
+                    <Link
+                        href="https://websitelaunches.com/site/pphat.me"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Established online - Public launch record"
+                        className="inline-flex rounded-xl opacity-90 transition-opacity duration-300 hover:opacity-100"
+                    >
+                        <Image
+                            src="https://websitelaunches.com/badge/pphat.me.svg"
+                            alt="Established online - Public launch record"
+                            width={255}
+                            height={55}
+                            unoptimized
+                            className="h-auto w-[220px] sm:w-[255px]"
                         />
                     </Link>
                 </div>
