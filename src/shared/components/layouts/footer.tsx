@@ -2,11 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "../ui/button";
 import { Ripple } from "../background/ripple";
 import { LockIcon } from "lucide-react";
 import GithubIcon from "../icons/github";
-import { alterName } from "@/shared/data";
+import { alterName, appName } from "@/shared/data";
 
 function ArrowRightIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
@@ -71,6 +72,26 @@ export default function Footer() {
             </div>
 
             <div className="max-w-5xl mx-auto max-sm:px-5 py-12">
+                {/* Listing badge — PeerPush looks for this link back on pphat.me */}
+                <div className="flex justify-center pb-10 mb-12 border-b border-foreground/5 md:px-5">
+                    <Link
+                        href="https://peerpush.com/p/leat-sophat-portfolio"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label={`${appName} Portfolio on PeerPush`}
+                        className="inline-flex rounded-xl opacity-90 transition-opacity duration-300 hover:opacity-100"
+                    >
+                        <Image
+                            src="https://peerpush.com/p/leat-sophat-portfolio/badge.png"
+                            alt={`${appName} Portfolio on PeerPush`}
+                            width={230}
+                            height={65}
+                            unoptimized
+                            className="h-auto w-[200px] sm:w-[230px]"
+                        />
+                    </Link>
+                </div>
+
                 {/* Main Footer Content */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-12 md:px-5">
                     {/* Product Links */}
