@@ -74,6 +74,12 @@ const nextConfig: NextConfig = {
                 protocol: 'https',
                 hostname: 'pphat.me',
             },
+            {
+                // PeerPush listing badge rendered in the footer.
+                protocol: 'https',
+                hostname: 'peerpush.com',
+                pathname: '/p/**',
+            },
         ],
     },
 };
