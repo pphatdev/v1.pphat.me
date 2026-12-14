@@ -20,7 +20,7 @@ export default function Contact() {
             <ContactHero />
             <ContactForm />
             <Footer />
-            <GotoTop />
+            <GotoTop sections={["contact-hero", "contact-form"]} />
         </main>
     );
 }

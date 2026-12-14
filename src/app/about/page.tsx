@@ -21,7 +21,7 @@ export default function About() {
             <AboutHero />
             <SectionExperience experiences={experiencesData} />
             <Footer />
-            <GotoTop />
+            <GotoTop sections={["about-hero", "experience"]} />
         </main>
     );
 }

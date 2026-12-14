@@ -120,7 +120,7 @@ export function ContactForm() {
     };
 
     return (
-        <div className="relative pt-24 bg-linear-to-b from-background via-muted/30 to-background pb-20">
+        <div id="contact-form" className="relative pt-24 bg-linear-to-b from-background via-muted/30 to-background pb-20">
             <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
                 <GridPattern
                     width={32}
