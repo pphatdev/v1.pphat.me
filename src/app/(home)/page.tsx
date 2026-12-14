@@ -35,7 +35,10 @@ export default async function Home() {
             <SectionExperience experiences={experiencesData} />
 
             {/* Goto Top Section */}
-            <GotoTop />
+            {/* Must list the sections this page actually renders: GotoTop's
+                defaults name "faq"/"contact", which exist on no page, so the
+                chevrons dead-ended once you reached Projects. */}
+            <GotoTop sections={["hero", "about", "skills", "projects", "experience"]} />
 
             {/* Footer Section */}
             <Footer />
