@@ -5,8 +5,8 @@ import { Metadata } from 'next';
 import { Suspense } from 'react';
 import { safeSegment, upstream } from '@/app/api/lib/client';
 import { authorAvatar, authorHref } from '@/shared/libs/author';
-import { SITE_NAME, SITE_OG_IMAGE } from '@/shared/seo/site';
-import { itemKeywords } from '@/shared/seo/content';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_OG_IMAGE } from '@/shared/seo/site';
+import { itemKeywords, metaDescription } from '@/shared/seo/content';
 import { slugFromNavigation } from '@/shared/libs/content';
 
 import { GridPattern } from '@/shared/components/background/grid-pattern';
@@ -47,10 +47,11 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
     }
 
     const origin = await getOrigin();
+    const description = metaDescription(data.description, SITE_DESCRIPTION);
 
     return {
         title: `${data.title}`,
-        description: data.description,
+        description,
         // The project's own keywords from the API, else its tags.
         keywords: itemKeywords(data),
         alternates: {
@@ -67,7 +68,7 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
         // openGraph replaces the layout's object wholesale, so repeat site fields.
         openGraph: {
             title: `${data.title}`,
-            description: data.description,
+            description,
             type: 'website',
             url: `/projects/${data.slug}`,
             siteName: SITE_NAME,
@@ -77,7 +78,7 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
         twitter: {
             card: 'summary_large_image',
             title: `${data.title}`,
-            description: data.description,
+            description,
             images: [data.thumbnail ? data.thumbnail.toString() : SITE_OG_IMAGE.url],
         },
     };

@@ -31,3 +31,17 @@ export function parseApiDate(value: string | null | undefined): Date | null {
 export function isoDate(value: string | null | undefined): string | undefined {
     return parseApiDate(value)?.toISOString();
 }
+
+/**
+ * Normalize a meta description to stay within the recommended ≤160 char limit,
+ * breaking cleanly on a word boundary when truncated.
+ */
+export function metaDescription(value: string | null | undefined, fallback: string, maxLength = 160): string {
+    const cleaned = (value ?? '').replace(/\s+/g, ' ').trim();
+    const text = cleaned || fallback;
+    if (text.length <= maxLength) return text;
+    const clipped = text.slice(0, maxLength - 1);
+    const lastSpace = clipped.lastIndexOf(' ');
+    const base = lastSpace > maxLength * 0.6 ? clipped.slice(0, lastSpace) : clipped;
+    return `${base.replace(/[,.;:!?-]+$/, '').trimEnd()}…`;
+}

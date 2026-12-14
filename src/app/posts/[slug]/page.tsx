@@ -20,8 +20,8 @@ import { appName } from '@/shared/data';
 import { ADMIN_URL } from '@/shared/libs/constants';
 import { slugFromNavigation } from '@/shared/libs/content';
 import { getOrigin } from '@/shared/seo/origin';
-import { SITE_NAME, SITE_OG_IMAGE } from '@/shared/seo/site';
-import { isoDate, itemKeywords } from '@/shared/seo/content';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_OG_IMAGE } from '@/shared/seo/site';
+import { isoDate, itemKeywords, metaDescription } from '@/shared/seo/content';
 import { JsonLd, postStructuredData } from '@/shared/seo/structured-data';
 
 interface Params {
@@ -38,10 +38,11 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
     if (!data) notFound();
 
     const origin = await getOrigin();
+    const description = metaDescription(data.description, SITE_DESCRIPTION);
 
     return {
         title: `${data.title}`,
-        description: data.description,
+        description,
         // The post's own keywords from the API, else its tags.
         keywords: itemKeywords(data),
         alternates: {
@@ -57,7 +58,7 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
         // openGraph replaces the layout's object wholesale, so repeat site fields.
         openGraph: {
             title: `${data.title}`,
-            description: data.description,
+            description,
             type: 'article',
             url: `/posts/${data.slug}`,
             siteName: SITE_NAME,
@@ -71,7 +72,7 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
         twitter: {
             card: 'summary_large_image',
             title: `${data.title}`,
-            description: data.description,
+            description,
             images: [data.thumbnail ? data.thumbnail.toString() : SITE_OG_IMAGE.url],
         },
     };

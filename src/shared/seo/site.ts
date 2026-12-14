@@ -14,7 +14,7 @@ export const SITE_NAME = appName;
 export const SITE_TITLE = `${appName} | Senior Front-end Developer & UI/UX Designer`;
 
 export const SITE_DESCRIPTION =
-    'Portfolio and blog of LEAT Sophat (PPhat), a Senior Front-end Developer and UI/UX Designer from Phnom Penh, Cambodia. Projects, articles, and experience in React, Next.js, TypeScript, and Tailwind CSS.';
+    'Portfolio and blog of LEAT Sophat (PPhat), Senior Front-end Developer & UI/UX Designer in Phnom Penh, Cambodia. Projects in React, Next.js & TypeScript.';
 
 export const SITE_KEYWORDS = [
     'LEAT Sophat',

@@ -6,7 +6,7 @@ import { GotoTop } from "@/shared/components/layouts/goto-top";
 import { Metadata } from "next";
 import { openGraphBase } from "@/shared/seo/site";
 
-const description = "I am Leat Sophat (LEAT Sophat, PPhat), a Senior Front-end Developer and Freelance UI/UX Designer from Phnom Penh, Cambodia. Learn more about my journey, skills, and experience.";
+const description = "About LEAT Sophat (PPhat), a Senior Front-end Developer and UI/UX Designer in Phnom Penh, Cambodia. Explore my journey, skills, and work experience.";
 
 export const metadata: Metadata = {
     title: "About",

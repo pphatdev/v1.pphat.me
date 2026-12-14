@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Automatically load local .env files if present and not already loaded
@@ -216,11 +216,9 @@ async function main() {
 
     console.log(`   pages: ${staticEntries.map((r) => r.path).join(', ')}`);
 
-    writeFileSync(
-        join(process.cwd(), 'public/sitemap.xml'),
-        wrap([...staticEntries, ...postRoutes, ...projectRoutes].map(urlEntry)),
-        'utf-8',
-    );
+    // /sitemap.xml is served dynamically by src/app/sitemap.ts; remove any stale
+    // static public/sitemap.xml so Next.js doesn't report a route conflict.
+    rmSync(join(process.cwd(), 'public/sitemap.xml'), { force: true });
 
     mkdirSync(join(process.cwd(), 'public/blogs'), { recursive: true });
     writeFileSync(
@@ -247,7 +245,7 @@ async function main() {
         today,
     );
 
-    console.log(`✅  ${staticEntries.length} static + ${postRoutes.length} posts + ${projectRoutes.length} projects → public/sitemap.xml`);
+    console.log(`✅  ${staticEntries.length} static + ${postRoutes.length} posts + ${projectRoutes.length} projects (main /sitemap.xml served by src/app/sitemap.ts)`);
     console.log(`✅  public/blogs/sitemap.xml, public/projects/sitemap.xml, public/sitemap-index.xml`);
 }
 
