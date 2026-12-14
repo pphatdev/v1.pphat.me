@@ -58,6 +58,9 @@ export const metadata: Metadata = {
     },
     verification: {
         google: 'googleff785c31669eafd5',
+        other: {
+            'websitelaunches-verification': 'acb612cf3686a29a868c1b82834c887c',
+        },
     },
 };
 
